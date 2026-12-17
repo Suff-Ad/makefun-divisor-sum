@@ -15,7 +15,7 @@ def P(n):
  return 1
 def R(n):
  if n%2<1:return 2
- x=y=2;c=1;b=16
+ x=y=2;c=1;b=24
  while 1:
   q=1
   for _ in range(b):
@@ -23,7 +23,7 @@ def R(n):
   d=gcd(q,n)
   if d-1:
    if d-n:return d
-   c+=b<2;b=16//b
+   c+=b<2;b=24//b
 @lru_cache(maxsize=None)
 def S(n):
  if n<2:return 1
