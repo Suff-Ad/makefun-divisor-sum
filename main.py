@@ -16,7 +16,7 @@ def P(n):
 def R(n):
  c=1
  while 1:
-  y=2;r=q=g=1
+  y=2;q=r=g=1
   while g<2:
    x=y
    for _ in range(r):y=(y*y+c)%n
@@ -30,7 +30,7 @@ def R(n):
   g=1
   while g<2:s=(s*s+c)%n;g=math.gcd(x-s,n)
   if g<n:return g
-  c+=1
+  c=-~c
 def G(n):
  if P(n):return [n]
  r=math.isqrt(n);d=r if r*r==n else R(n)
