@@ -1,5 +1,6 @@
 import math
 import os
+from functools import lru_cache, reduce
 T=2,3,5,7,11,13,17,19,23,29,31,37
 def P(n):
  if n<38:return n in T
@@ -15,13 +16,13 @@ def P(n):
 def R(n):
  c=1
  while 1:
-  y=2;r=q=g=1
+  y=2;q=r=g=1
   while g<2:
    x=y
    for _ in range(r):y=(y*y+c)%n
-   for _ in range(0,r,32):
+   for _ in range(r//32+1):
     s=y
-    for _ in range(min(r,32)):y=(y*y+c)%n;q=q*(x-y)%n
+    for _ in range(32):y=(y*y+c)%n;q=q*(x-y)%n
     g=math.gcd(q,n)
     if g-1:break
    r+=r
@@ -29,15 +30,16 @@ def R(n):
   g=1
   while g<2:s=(s*s+c)%n;g=math.gcd(x-s,n)
   if g<n:return g
-  c+=1
+  c=-~c
+def G(n):
+ if P(n):return [n]
+ r=math.isqrt(n);d=r if r*r==n else R(n)
+ return G(n//d)+G(d)
+@lru_cache(maxsize=None)
 def S(n):
- if n<2:return 1
- d=n;e=0
- while P(d)<1:
-  r=math.isqrt(d);d=r*(r*r==d)or R(d)
- while n%d<1:n//=d;e+=1
- return (d**-~e-1)//(d-1)*S(n)
-f,=os.scandir(os.getenv('MAKEFUN_INPUT_DIR','/input'))
+ L=G(n);s=1
+ for p in set(L):s*=(p**-~L.count(p)-1)//(p-1)
+ return s
+f,=os.scandir(os.environ.get('MAKEFUN_INPUT_DIR','/input'))
 _,*a=map(int,open(f.path).read().split())
-D={x:S(x)for x in a}
-print(*map(D.get,a),sep='\n',file=open(os.getenv('MAKEFUN_OUTPUT_DIR','/output')+'/'+f.name[:-2]+'out','w'))
+print(*map(S,a),sep='\n',file=open(os.environ.get('MAKEFUN_OUTPUT_DIR','/output')+'/'+f.name[:-2]+'out','w'))
