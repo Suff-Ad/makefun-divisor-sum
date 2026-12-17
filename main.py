@@ -19,12 +19,12 @@ def R(n):
   while g<2:
    x=y
    for _ in range(r):y=(y*y+c)%n
-   for _ in range(0,r,64):
+   for _ in range(0,r,32):
     s=y
-    for _ in range(min(r,64)):y=(y*y+c)%n;q*=x-y;q%=n
+    for _ in range(min(r,32)):y=(y*y+c)%n;q=q*(x-y)%n
     g=math.gcd(q,n)
     if g-1:break
-   r*=2
+   r+=r
   if g<n:return g
   g=1
   while g<2:s=(s*s+c)%n;g=math.gcd(x-s,n)
